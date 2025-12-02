@@ -12,7 +12,7 @@ jobs:
     with:
       dotnet-version: '8.0.x'
       project-path: './WebApp'
-      test-project-path: './Tests/WebApp.Tests.Unit/WebApp.Tests.Unit.csproj'
+      test-project-path: './Tests/WebApp.Tests.Unit'
       build-configuration: 'Release'
       test-verbosity: 'detailed'
       run-tests: true
