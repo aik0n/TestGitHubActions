@@ -5,6 +5,9 @@ on:
     tags:
       - 'v*.*.*'
 
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
     name: Build and Test Application
@@ -17,3 +20,15 @@ jobs:
       test-verbosity: 'normal'
       run-tests: true
       collect-coverage: true
+
+  nuget-pack:
+    name: Create NuGet Package
+    needs: build-and-test
+    uses: aik0n/ci-cd-hub/.github/workflows/dotnet-nuget-pack.yml@main
+    with:
+      dotnet-version: '8.0.x'
+      project-path: './WebApp/WebApp.csproj'
+      build-configuration: 'Release'
+      # ASP.NET Core projects turn packing off by default
+      force-packable: true
+      artifact-name: 'webapp-nuget-${{ github.ref_name }}'
